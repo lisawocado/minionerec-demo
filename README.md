@@ -36,11 +36,44 @@ from [MiniOneRec](https://github.com/AkaliKong/MiniOneRec) and Eugene Yan's
 on [vLLM-GR](https://github.com/vllm-project/vllm-gr) with one NVIDIA L4. The page offers only the
 steps that have a saved answer. The numbers are places in the list, not probabilities.
 
-To run it live, see the
+To get live answers, [run it on your own GPU](#run-it-on-your-own-gpu). How it works is in the
 [demo's code and guide](https://github.com/lisawocado/vllm-gr/tree/minionerec-demo/examples/online_serving/demo).
 To see your own model here instead, [add one Python file](https://github.com/lisawocado/vllm-gr/blob/minionerec-demo/examples/online_serving/demo/README.md#add-your-model).
 How MiniOneRec's answers were checked is in the
 [results of that run](https://github.com/lisawocado/minionerec-vllm-gr-results/tree/main/2026-12-22-l4-demo).
+
+## Run it on your own GPU
+
+**This setup has not been run on a GPU yet.** It should work: it uses the versions, settings and
+server command of the demo's run on an NVIDIA L4. Without a GPU, we checked the install, the model
+download, the page and stopping it, with a stand-in on the CPU for vLLM-GR's server. The notebook
+also ran that way in Jupyter and in Google's Colab image. Still open: starting the real server on a
+GPU from here, and the page inside Colab itself. If something fails, please
+[open an issue](https://github.com/lisawocado/minionerec-demo/issues).
+
+It installs everything, downloads MiniOneRec and starts the page with live answers. Allow about ten
+minutes (our estimate). Pick one way:
+
+- **Google Colab**, in the browser. It needs paid compute units, because the free T4 GPU is too old.
+  [Open the notebook in Colab](https://colab.research.google.com/github/lisawocado/minionerec-demo/blob/main/run/minionerec_demo.ipynb)
+  and follow its three steps.
+- **Your own Linux computer or server**, or Windows with WSL 2. Run these two lines, then open the
+  address they print:
+
+  ```bash
+  git clone --depth 1 https://github.com/lisawocado/minionerec-demo
+  python3 minionerec-demo/run/run_demo.py
+  ```
+
+- **Your own Jupyter**, with a GPU: open [the notebook](run/minionerec_demo.ipynb) there and run all
+  cells.
+
+You need an NVIDIA GPU of the RTX 30 series or newer (A10, A100, L4 and H100 are fine too), 8 GB of
+free GPU memory (the model used 7 GB on the L4), driver 580 or newer, and 15 GB of free disk space.
+With 20 GB of GPU memory, the page also gets the switch "Only products in the store". For the other
+store, add `--store industrial` to the second line.
+
+Everything goes into one new folder, `minionerec-demo-files`. To remove it all, delete that folder.
 
 ## Credits
 

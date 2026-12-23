@@ -20,8 +20,12 @@
   "url": "limits.mp4"
  },
  {
-  "name": "Run it yourself",
+  "name": "Watch how to run it",
   "url": "engineers.mp4"
+ },
+ {
+  "name": "Run it on your own GPU (setup not yet tried on a GPU)",
+  "url": "https://github.com/lisawocado/minionerec-demo#run-it-on-your-own-gpu"
  },
  {
   "name": "Use your own model",
