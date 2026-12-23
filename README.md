@@ -2,15 +2,30 @@
 
 Open the demo: https://lisawocado.github.io/minionerec-demo/
 
-[![A shopper's recommendations with vLLM-GR's Constraint Table, then without it: 9 of the 10 are not products](demo.gif)](https://lisawocado.github.io/minionerec-demo/)
-
-New here? [Watch the whole story](https://lisawocado.github.io/minionerec-demo/story.mp4) (one minute, no sound).
+[![MiniOneRec writes product codes piece by piece. With vLLM-GR's Constraint Table, all ten recommendations are products; without it, 9 of the 10 are not](demo.gif)](https://lisawocado.github.io/minionerec-demo/)
 
 A shelf holds what a shopper bought. The list below it shows ten recommendations and changes
 with every step: leave a purchase out, add one, reorder them, or mark a product as out of stock.
 
-**It is a recording.** The answers are real, but no model runs behind this page. They were saved
-on December 22, 2026 from [MiniOneRec](https://github.com/AkaliKong/MiniOneRec) running on
+Made by [Lisa W. (@lisawocado)](https://github.com/lisawocado).
+
+## Videos
+
+All are short and have no sound.
+
+- [The whole story](https://lisawocado.github.io/minionerec-demo/story.mp4), one minute: start here.
+- [What the Constraint Table does](https://lisawocado.github.io/minionerec-demo/maintainers.mp4),
+  40 seconds, for vLLM-GR maintainers.
+- [Can I run this myself?](https://lisawocado.github.io/minionerec-demo/engineers.mp4), 36 seconds,
+  for engineers.
+- [What it gets wrong](https://lisawocado.github.io/minionerec-demo/limits.mp4), 41 seconds.
+
+You may share the videos if you credit Lisa W. (@lisawocado), see [Credits](#credits).
+
+## It is a recording
+
+The answers are real, but no model runs behind this page. They were saved on December 22, 2026
+from [MiniOneRec](https://github.com/AkaliKong/MiniOneRec) running on
 [vLLM-GR](https://github.com/vllm-project/vllm-gr) with one NVIDIA L4. The page offers only the
 steps that have a saved answer. The numbers are places in the list, not probabilities.
 
@@ -22,11 +37,14 @@ How the answers were checked is in the
 
 ## Credits
 
+- Page and videos: Lisa W. (@lisawocado). The code is Apache-2.0, see [LICENSE](LICENSE). The videos,
+  `demo.gif` and `limits.gif` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+  share or adapt them, with credit to "Lisa W. (@lisawocado)". Both licenses cover only this work,
+  not the products' names, the model or the data below.
+- Model: MiniOneRec, Apache-2.0.
 - Products and purchase histories: Amazon review data 2018, from Jianmo Ni, Jiacheng Li and Julian
   McAuley, "Justifying recommendations using distantly-labeled reviews and fine-grained aspects",
   EMNLP 2019, as prepared by MiniOneRec. The histories carry no names or IDs of people.
-- Model: MiniOneRec, Apache-2.0.
-- The page's code is Apache-2.0, see [LICENSE](LICENSE). That does not cover the product names,
-  which belong to their owners. This page is not connected with Amazon or any brand in it.
+- The product names belong to their owners. This page is not connected with Amazon or any brand in it.
 
 If you want something removed, please open an issue.

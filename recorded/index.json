@@ -1,1 +1,30 @@
-[{"name": "MiniOneRec: Office Products", "file": "minionerec-office-products.json"}, {"name": "MiniOneRec: Industrial and Scientific", "file": "minionerec-industrial-and-scientific.json"}]
+[
+ {
+  "name": "MiniOneRec: Office Products",
+  "file": "minionerec-office-products.json"
+ },
+ {
+  "name": "MiniOneRec: Industrial and Scientific",
+  "file": "minionerec-industrial-and-scientific.json"
+ },
+ {
+  "name": "Watch the video",
+  "url": "story.mp4"
+ },
+ {
+  "name": "What it gets wrong",
+  "url": "limits.mp4"
+ },
+ {
+  "name": "Run it yourself",
+  "url": "engineers.mp4"
+ },
+ {
+  "name": "Use your own model",
+  "url": "https://github.com/lisawocado/vllm-gr/blob/minionerec-demo/examples/online_serving/demo/README.md#add-your-model"
+ },
+ {
+  "name": "Made by Lisa W. (@lisawocado)",
+  "url": "https://github.com/lisawocado"
+ }
+]
