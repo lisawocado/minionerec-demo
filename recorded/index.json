@@ -8,6 +8,10 @@
   "file": "minionerec-industrial-and-scientific.json"
  },
  {
+  "name": "Semantic ID Qwen3 8B: Video Games",
+  "file": "semantic-id-qwen3-8b-video-games.json"
+ },
+ {
   "name": "Watch the video",
   "url": "story.mp4"
  },
