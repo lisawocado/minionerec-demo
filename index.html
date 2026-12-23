@@ -6,21 +6,24 @@ SPDX-FileCopyrightText: Copyright contributors to the vLLM-GR project
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Recommendation demo</title>
+    <title>Recommendation demo on vLLM-GR</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Change what a shopper bought, and see what a recommendation model on vLLM-GR would show next.">
+    <meta property="og:title" content="Recommendation demo on vLLM-GR">
+    <meta property="og:description" content="Change what a shopper bought, and see what a recommendation model on vLLM-GR would show next.">
     <link rel="stylesheet" href="style.css">
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <header>
       <div class="column">
+        <p id="intro">See what a recommendation model on vLLM-GR would show a shopper next.</p>
         <div id="stores" class="row"></div>
-        <p id="badge" class="soft"></p>
 
         <div id="help" class="row">
+          <p id="badge" class="soft"></p>
           <details id="about">
             <summary class="pill">What is this?</summary>
-            <p>This page shows what a recommendation model would show a shopper.</p>
             <dl>
               <dt>The shelf</dt>
               <dd>What the shopper bought, oldest first. Tap a product to leave it out.</dd>
@@ -37,7 +40,6 @@ SPDX-FileCopyrightText: Copyright contributors to the vLLM-GR project
               <dd id="about-answers"></dd>
             </dl>
           </details>
-          <div id="links" class="row"></div>
         </div>
 
         <div class="row apart">
@@ -58,7 +60,7 @@ SPDX-FileCopyrightText: Copyright contributors to the vLLM-GR project
 
         <div id="adder" hidden>
           <input id="search" type="search" aria-label="Search products" autocomplete="off">
-          <p id="found" class="soft"></p>
+          <div id="found" class="row soft"></div>
           <ol id="picks"></ol>
         </div>
       </div>
@@ -82,6 +84,7 @@ SPDX-FileCopyrightText: Copyright contributors to the vLLM-GR project
     </main>
 
     <footer class="column">
+      <div id="links" class="row"></div>
       <details>
         <summary>For engineers: the exact request, answer and time</summary>
         <div class="row">

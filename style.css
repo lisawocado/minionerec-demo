@@ -206,18 +206,13 @@ header {
   background: var(--top);
 }
 
-#links a {
-  padding: 10px 0;
-  color: var(--accent);
-  font-size: 15px;
-}
-
-#badge {
-  margin: 10px 0 8px;
+#intro {
+  margin-bottom: 12px;
+  font-size: 18px;
 }
 
 #help {
-  margin-bottom: 18px;
+  margin: 10px 0 18px;
 }
 
 #about[open] {
@@ -364,6 +359,14 @@ header {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 4px 12px;
   margin-top: 8px;
+}
+
+#found .pill {
+  background: var(--tile);
+}
+
+#picks:empty {
+  display: none;
 }
 
 #picks button {
@@ -541,6 +544,12 @@ footer {
   padding-block: 8px 40px;
 }
 
+#links a {
+  padding: 10px 0;
+  color: var(--accent);
+  font-size: 15px;
+}
+
 footer p {
   margin-top: 12px;
 }
@@ -563,6 +572,15 @@ pre {
 
   h1 {
     font-size: 22px;
+  }
+
+  #stores {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  #stores .pill {
+    flex: none;
   }
 
   #about dl {

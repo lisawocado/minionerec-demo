@@ -236,9 +236,13 @@ function drawShelf() {
 
   $("clear").hidden = !editing || !shelf.length;
   $("another").hidden = !store.examples.length;
+  const grey = products.some((node) => node.firstChild.disabled);
   if (!shelf.length) $("hint").textContent = "Nothing yet. Add a product with +.";
   else if (kept.length > store.max_history)
     $("hint").textContent = `Only the last ${store.max_history} are sent to the model.`;
+  else if (kept.length < shelf.length)
+    $("hint").textContent =
+      `Tap it again to put it back.${grey ? " Grey ones have no saved answer." : ""}`;
   else
     $("hint").textContent =
       `${shopper ? store.examples_note : ""} Tap a product to see the list without it.`.trim();
@@ -259,13 +263,23 @@ function drawPicks() {
     ? store.items.flatMap((product, i) => (matches(product) ? [i] : []))
     : store.shelf;
 
-  if (store.recorded)
-    $("found").textContent =
-      "Grey products have no saved answer for this shelf. To fill your own, press Edit the " +
-      "shelf, then Empty the shelf.";
-  else $("found").textContent = found.length ? "" : "Nothing found.";
-
-  const offered = found.slice(0, PICKS);
+  let offered = found.slice(0, PICKS);
+  const saved = offered.filter((item) => canAnswer(purchases(withAdded(item))));
+  const note = $("found");
+  if (!offered.length) note.textContent = "Nothing found.";
+  else if (saved.length === offered.length) note.textContent = "";
+  else if (saved.length || !shelf.length)
+    note.textContent = "Grey products have no saved answer for this shelf.";
+  else {
+    offered = [];
+    const label = "Start with an empty shelf";
+    const empty = button(label, () => change([]), label);
+    empty.className = "pill";
+    note.replaceChildren(
+      "This recording has no answer for this shelf with one more product.",
+      empty,
+    );
+  }
   const name = namesFor(offered);
   $("picks").replaceChildren(
     ...offered.map((item) => {
@@ -305,9 +319,12 @@ function message(current, shown) {
     return [`${answer.error} `, button("Try again", again, "Try again")];
   }
   const wrong = shown.filter((row) => row.text !== undefined).length;
-  if (wrong === shown.length && wrong) return ["Without that rule, none of these are products."];
-  if (wrong === 1) return [`Without that rule, 1 of these ${shown.length} is not a product.`];
-  if (wrong) return [`Without that rule, ${wrong} of these ${shown.length} are not products.`];
+  if (wrong) {
+    let count = `${wrong} of these ${shown.length} are not products`;
+    if (wrong === shown.length) count = "none of these are products";
+    else if (wrong === 1) count = `1 of these ${shown.length} is not a product`;
+    return [`Without that rule, ${count}. ${store.rule_note ?? ""}`.trim()];
+  }
   const hidden = answer.candidates.length - shown.length;
   if (shown.length < LENGTH)
     return [
@@ -420,6 +437,7 @@ async function explain({ item, seen }, box) {
     const hide = () => setOutOfStock([...outOfStock, item]);
     const none = button(`Mark as out of stock: ${full}`, hide, "Out of stock");
     add.className = none.className = "pill";
+    add.hidden = add.disabled; // most recordings have no answer for it
     box.append(element("div", { className: "row" }, add, none));
   }
   await compare(item, reasons);

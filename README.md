@@ -5,7 +5,8 @@ Open the demo: https://lisawocado.github.io/minionerec-demo/
 [![MiniOneRec writes product codes piece by piece. With vLLM-GR's Constraint Table, all ten recommendations are products; without it, 9 of the 10 are not](demo.gif)](https://lisawocado.github.io/minionerec-demo/)
 
 A shelf holds what a shopper bought. The list below it shows ten recommendations and changes
-with every step: leave a purchase out, add one, reorder them, or mark a product as out of stock.
+with every step: leave a purchase out, reorder them, mark a product as out of stock, or start with
+an empty shelf and add your own.
 Two models take turns on the same page: MiniOneRec for two stores, and another author's model for
 video games.
 
@@ -38,6 +39,9 @@ steps that have a saved answer. The numbers are places in the list, not probabil
 
 To get live answers, [run it on your own GPU](#run-it-on-your-own-gpu). How it works is in the
 [demo's code and guide](https://github.com/lisawocado/vllm-gr/tree/minionerec-demo/examples/online_serving/demo).
+The code is not part of vLLM-GR yet. It is in two open pull requests:
+[#1286](https://github.com/vllm-project/vllm-gr/pull/1286), and
+[#1289](https://github.com/vllm-project/vllm-gr/pull/1289) for the video games.
 To see your own model here instead, [add one Python file](https://github.com/lisawocado/vllm-gr/blob/minionerec-demo/examples/online_serving/demo/README.md#add-your-model).
 How MiniOneRec's answers were checked is in the
 [results of that run](https://github.com/lisawocado/minionerec-vllm-gr-results/tree/main/2026-12-22-l4-demo).
@@ -69,7 +73,8 @@ minutes (our estimate). Pick one way:
   cells.
 
 You need an NVIDIA GPU of the RTX 30 series or newer (A10, A100, L4 and H100 are fine too), 8 GB of
-free GPU memory (the model used 7 GB on the L4), driver 580 or newer, and 15 GB of free disk space.
+free GPU memory, driver 580 or newer, and 15 GB of free disk space. The model used 7 GB on an L4
+(24 GB) that was limited to about 8 GB. A real 8 GB card is untested.
 With 20 GB of GPU memory, the page also gets the switch "Only products in the store". For the other
 store, add `--store industrial` to the second line.
 
