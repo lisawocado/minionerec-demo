@@ -16,10 +16,14 @@ Made by [Lisa W. (@lisawocado)](https://github.com/lisawocado).
 All are short and have no sound.
 
 - [The whole story](https://lisawocado.github.io/minionerec-demo/story.mp4), one minute: start here.
+- [How it works and what was checked](https://lisawocado.github.io/minionerec-demo/reviewers.mp4),
+  45 seconds, for vLLM-GR maintainers.
 - [What the Constraint Table does](https://lisawocado.github.io/minionerec-demo/maintainers.mp4),
-  40 seconds, for vLLM-GR maintainers.
+  40 seconds.
 - [Can I run this myself?](https://lisawocado.github.io/minionerec-demo/engineers.mp4), 36 seconds,
   for engineers.
+- [A second model on the same page](https://lisawocado.github.io/minionerec-demo/models.mp4),
+  52 seconds, for people who build models.
 - [What it gets wrong](https://lisawocado.github.io/minionerec-demo/limits.mp4), 41 seconds.
 
 You may share the videos if you credit Lisa W. (@lisawocado), see [Credits](#credits).
@@ -40,8 +44,8 @@ How MiniOneRec's answers were checked is in the
 
 ## Credits
 
-- Page and videos: Lisa W. (@lisawocado). The code is Apache-2.0, see [LICENSE](LICENSE). The videos,
-  `demo.gif` and `limits.gif` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+- Page and videos: Lisa W. (@lisawocado). The code is Apache-2.0, see [LICENSE](LICENSE). The videos
+  and GIFs are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
   share or adapt them, with credit to "Lisa W. (@lisawocado)". Both licenses cover only this work,
   not the products' names, the model or the data below.
 - Models: MiniOneRec, and Semantic ID Qwen3 8B with its product codes by Eugene Yan. Both are
