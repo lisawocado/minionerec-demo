@@ -31,6 +31,8 @@ ol { list-style: none; }
 .apart { justify-content: space-between; }
 .soft { color: var(--soft); font-size: 15px; }
 .pill { min-height: 40px; padding: 6px 16px; border-radius: 20px; background: var(--page); color: var(--accent); font-size: 15px; font-weight: 600; }
+a { color: var(--accent); }
+a.pill { display: flex; align-items: center; text-decoration: none; }
 main .pill, footer .pill { background: var(--tile); }
 .pill[aria-pressed=true] { background: var(--accent); color: var(--page); }
 
@@ -102,7 +104,9 @@ pre { max-height: 420px; margin: 12px 0 0; padding: 14px; overflow: auto; border
 </head>
 <body>
 <div id="top"><div class="in">
-  <header class="row apart"><span id="stores" class="row"></span><span id="badge" class="soft"></span></header>
+  <header class="row apart"><span id="stores" class="row"></span>
+    <a class="pill" href="https://github.com/lisawocado/vllm-gr/blob/minionerec-demo/examples/online_serving/demo/README.md#add-your-model">Use your own model</a>
+    <span class="soft"><span id="badge"></span>. <a href="story.mp4">Watch the 1-minute video</a></span></header>
   <div id="say" class="row apart">
     <div><h1>A shopper bought these</h1><p id="hint" class="soft"></p></div>
     <div class="row"><button id="another" class="pill">Another shopper</button><button id="clear" class="pill" hidden>Clear</button><button id="edit" class="pill" aria-pressed="false">Edit</button></div>

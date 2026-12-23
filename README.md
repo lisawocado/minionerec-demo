@@ -2,7 +2,9 @@
 
 Open the demo: https://lisawocado.github.io/minionerec-demo/
 
-[![Purchases on a shelf, and a list of recommendations that changes with them](demo.gif)](https://lisawocado.github.io/minionerec-demo/)
+[![A shopper's recommendations with vLLM-GR's Constraint Table, then without it: 9 of the 10 are not products](demo.gif)](https://lisawocado.github.io/minionerec-demo/)
+
+New here? [Watch the whole story](https://lisawocado.github.io/minionerec-demo/story.mp4) (one minute, no sound).
 
 A shelf holds what a shopper bought. The list below it shows ten recommendations and changes
 with every step: leave a purchase out, add one, reorder them, or mark a product as out of stock.
@@ -12,8 +14,9 @@ on December 22, 2026 from [MiniOneRec](https://github.com/AkaliKong/MiniOneRec) 
 [vLLM-GR](https://github.com/vllm-project/vllm-gr) with one NVIDIA L4. The page offers only the
 steps that have a saved answer. The numbers are places in the list, not probabilities.
 
-To run it live, or with another model, see the
+To run it live, see the
 [demo's code and guide](https://github.com/lisawocado/vllm-gr/tree/minionerec-demo/examples/online_serving/demo).
+To see your own model here instead, [add one Python file](https://github.com/lisawocado/vllm-gr/blob/minionerec-demo/examples/online_serving/demo/README.md#add-your-model).
 How the answers were checked is in the
 [results of that run](https://github.com/lisawocado/minionerec-vllm-gr-results/tree/main/2026-12-22-l4-demo).
 
