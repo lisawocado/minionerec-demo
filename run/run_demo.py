@@ -40,7 +40,7 @@ VLLM = (
     "vllm-0.36.0rc0-cp311-abi3-manylinux_2_28_x86_64.whl"
     "#sha256=743da6043c5500f4833b239bca3b1dbed42ed4617b69c72778b6880d2eabde78"
 )
-VLLM_GR = ("https://github.com/lisawocado/vllm-gr", "83ebb2b5bb57ddc204fca95bc127f6c0531fc7e2")
+VLLM_GR = ("https://github.com/lisawocado/vllm-gr", "17124307f940e479602f9d3c93bc4df833a961e7")
 MINIONEREC = ("https://github.com/AkaliKong/MiniOneRec", "0cbd94de9ea58c59a6b05d4d1dbda7edf8d5b3b1")
 DOWNLOAD = """
 import sys

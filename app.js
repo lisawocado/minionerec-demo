@@ -84,6 +84,7 @@ function change(newShelf, from = shopper) {
   if (answer.candidates) previous = rows();
   shelf = newShelf;
   shopper = newShelf.length ? from : null;
+  if (!shopper) revealed = false; // there is no next purchase to show
   draw();
   refresh();
 }
